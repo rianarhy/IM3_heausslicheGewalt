@@ -12150,3 +12150,243 @@ a {
         transition: none;
     }
 }
+/* Scrollytelling für das Entwicklungsdiagramm */
+#ten-year-development.has-development-scrollytelling {
+    overflow: clip;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-area {
+    align-items: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-column {
+    position: sticky;
+    top: 4svh;
+    align-self: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-intro {
+    align-self: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-wrapper {
+    height: auto;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart {
+    max-height: 62svh;
+}
+
+#ten-year-development .development-scroll-steps {
+    margin-top: 3rem;
+}
+
+#ten-year-development .development-scroll-step {
+    min-block-size: 65svh;
+    padding: 1.25rem 0;
+    border-top: 1px solid #414141;
+}
+
+#ten-year-development .development-scroll-step.is-active {
+    border-top-color: #f03226;
+}
+
+#ten-year-development .development-scroll-step h4 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    #ten-year-development.has-development-scrollytelling .development-chart-area {
+        display: block !important;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-chart-column {
+        top: 0;
+        z-index: 2;
+        padding: 0.75rem 0;
+        background: #000;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-chart-wrapper {
+        margin-top: 0.5rem;
+        overflow-x: auto;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-chart {
+        min-width: 0;
+        max-height: 33svh;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-intro {
+        padding-top: 2rem;
+    }
+}
+#story-data-wrapper {
+    overflow: clip;
+}
+
+@media (max-width: 850px) {
+    #ten-year-development.has-development-scrollytelling
+    .development-chart-area {
+        display: block !important;
+    }
+}
+/* Scrollytelling für das Entwicklungsdiagramm */
+#story-data-wrapper,
+#ten-year-development.has-development-scrollytelling {
+    overflow: clip;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-area {
+    align-items: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-column {
+    position: sticky;
+    top: 4svh;
+    align-self: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-intro {
+    align-self: start;
+}
+
+#ten-year-development.has-development-scrollytelling .development-chart-wrapper {
+    height: auto;
+}
+
+#ten-year-development.has-development-scrollytelling #development-chart {
+    max-height: 62svh;
+}
+
+#ten-year-development .development-scroll-steps {
+    margin-top: 3rem;
+}
+
+#ten-year-development .development-scroll-step {
+    min-block-size: 65svh;
+    padding: 1.25rem 0;
+    border-top: 1px solid #414141;
+}
+
+#ten-year-development .development-scroll-step.is-active {
+    border-top-color: #f03226;
+}
+
+#ten-year-development .development-scroll-step h4 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+    #ten-year-development.has-development-scrollytelling .development-chart-area {
+        display: block !important;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-chart-column {
+        top: 0;
+        z-index: 2;
+        padding: 0.75rem 0;
+        background: #000;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-chart-wrapper {
+        margin-top: 0.5rem;
+        overflow-x: auto;
+    }
+
+    #ten-year-development.has-development-scrollytelling #development-chart {
+        min-width: 0;
+        max-height: 33svh;
+    }
+
+    #ten-year-development.has-development-scrollytelling .development-intro {
+        padding-top: 2rem;
+    }
+}
+/* Scrollytelling für die zweite Grafik */
+#story-data-wrapper:has(#ten-year-development.voices-scroll-ready),
+#ten-year-development.voices-scroll-ready {
+    overflow: clip;
+}
+
+#ten-year-development.voices-scroll-ready .development-chart-area {
+    align-items: start;
+}
+
+#ten-year-development.voices-scroll-ready .development-chart-column {
+    position: sticky;
+    top: 4svh;
+    align-self: start;
+    z-index: 2;
+    background: #000;
+}
+
+#ten-year-development.voices-scroll-ready .development-intro {
+    align-self: start;
+}
+
+#ten-year-development.voices-scroll-ready .development-chart-wrapper {
+    height: auto;
+}
+
+#ten-year-development.voices-scroll-ready #development-chart {
+    max-height: 60svh;
+}
+
+#ten-year-development .voices-scroll-steps {
+    margin-top: 3rem;
+    visibility: hidden;
+}
+
+#ten-year-development .voices-scroll-step {
+    min-height: 55svh;
+}
+
+@media (min-width: 851px) {
+    #ten-year-development .voices-scroll-explanation {
+        position: sticky;
+        top: 4svh;
+    }
+}
+
+@media (max-width: 850px) {
+    #ten-year-development.voices-scroll-ready .development-chart-area {
+        display: block !important;
+    }
+
+    #ten-year-development.voices-scroll-ready .development-chart-column {
+        top: 0;
+    }
+
+    #ten-year-development.voices-scroll-ready #development-chart {
+        min-width: 0;
+        max-height: 30svh;
+    }
+
+    #ten-year-development.voices-scroll-ready .development-intro {
+        padding-top: 2rem;
+    }
+}
+/* Startseite: Schlusssatz vollständig anzeigen */
+@media (width > 800px) {
+    #about .about-editorial {
+        padding-top: 1300px;
+    }
+
+    #about .about-statement {
+        position: static;
+    }
+}
+
+#about .about-statement p {
+    overflow-wrap: anywhere;
+}
+

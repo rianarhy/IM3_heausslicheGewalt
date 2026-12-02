@@ -541,6 +541,83 @@
                 transition: none;
             }
         }
+        /* Scrollstrecke der zweiten Grafik */
+        #story-data-wrapper:has(#ten-year-development.voices-scroll-ready) {
+            overflow: clip;
+        }
+
+        #ten-year-development.voices-scroll-ready {
+            overflow: clip;
+        }
+
+        #ten-year-development.voices-scroll-ready .development-chart-area {
+            align-items: start;
+        }
+
+        #ten-year-development.voices-scroll-ready .development-chart-column {
+            position: sticky;
+            top: 4svh;
+            align-self: start;
+            z-index: 2;
+            background: #000;
+        }
+
+        #ten-year-development.voices-scroll-ready .development-intro {
+            align-self: start;
+        }
+
+        #ten-year-development.voices-scroll-ready .development-chart-wrapper {
+            height: auto;
+        }
+
+        #ten-year-development.voices-scroll-ready #development-chart {
+            max-height: 60svh;
+        }
+
+        @media (min-width: 851px) {
+            #ten-year-development .voices-scroll-explanation {
+                position: sticky;
+                top: 4svh;
+            }
+        }
+
+        #ten-year-development .voices-scroll-steps {
+            margin-top: 3rem;
+        }
+
+        #ten-year-development .voices-scroll-step {
+            min-height: 55svh;
+            padding: 1rem 0;
+            border-top: 1px solid #414141;
+        }
+
+        #ten-year-development .voices-scroll-step.is-active {
+            border-top-color: #ff1212;
+        }
+
+        #ten-year-development .voices-scroll-step h4 {
+            font-size: clamp(1.25rem, 2.3vw, 2rem);
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 850px) {
+            #ten-year-development.voices-scroll-ready .development-chart-area {
+                display: block !important;
+            }
+
+            #ten-year-development.voices-scroll-ready .development-chart-column {
+                top: 0;
+            }
+
+            #ten-year-development.voices-scroll-ready #development-chart {
+                min-width: 0;
+                max-height: 30svh;
+            }
+
+            #ten-year-development.voices-scroll-ready .development-intro {
+                padding-top: 2rem;
+            }
+        }
     </style>
 </head>
 
@@ -2080,6 +2157,92 @@
         } else {
             init();
         }
+    })();
+</script>
+<script>
+    (() => {
+        const section = document.getElementById("ten-year-development");
+        const intro = section.querySelector(".development-intro");
+        const buttons = [...section.querySelectorAll(".development-cluster-button")];
+        const track = document.createElement("div");
+        track.className = "voices-scroll-steps";
+
+        const steps = buttons.map(button => {
+            const step = document.createElement("div");
+            const heading = document.createElement("h4");
+            step.className = "voices-scroll-step";
+            heading.textContent = button.getAttribute("aria-label");
+            step.appendChild(heading);
+            track.appendChild(step);
+            return step;
+        });
+
+        // Erklärung und unsichtbare Scrollschritte bleiben getrennt.
+        const explanation = document.createElement("div");
+        explanation.className = "voices-scroll-explanation";
+        explanation.append(...intro.childNodes);
+
+        track.style.visibility = "hidden";
+        track.setAttribute("aria-hidden", "true");
+        intro.append(explanation, track);
+        section.classList.add("voices-scroll-ready");
+
+        let activeIndex = 0;
+        let framePending = false;
+        let scrollingSelectsCategory = false;
+        const trigger = () => window.innerHeight * 0.77;
+        steps[0].classList.add("is-active");
+
+        function showStep(index) {
+            steps[activeIndex].classList.remove("is-active");
+            activeIndex = index;
+            steps[index].classList.add("is-active");
+        }
+
+        function updateFromScroll() {
+            framePending = false;
+            const triggerY = trigger();
+            let index = 0;
+
+            for (let next = 1; next < steps.length; next++) {
+                if (steps[next].getBoundingClientRect().top > triggerY) break;
+                index = next;
+            }
+
+            if (index === activeIndex) return;
+
+            showStep(index);
+            scrollingSelectsCategory = true;
+            try {
+                buttons[index].click();
+            } finally {
+                scrollingSelectsCategory = false;
+            }
+        }
+
+        function queueUpdate() {
+            if (framePending) return;
+            framePending = true;
+            requestAnimationFrame(updateFromScroll);
+        }
+
+        buttons.forEach((button, index) => {
+            button.addEventListener("click", () => {
+                if (scrollingSelectsCategory) return;
+
+                showStep(index);
+                window.scrollTo({
+                    top: window.scrollY + steps[index].getBoundingClientRect().top
+                        - trigger() + 8,
+                    behavior: "instant"
+                });
+            });
+        });
+
+        window.addEventListener("scroll", queueUpdate, { passive: true });
+        window.addEventListener("resize", queueUpdate);
+        window.addEventListener("load", queueUpdate, { once: true });
+        queueUpdate();
     })();
 </script>
 </body>
